@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>郵輪出發前確認清單 ⛴️</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ocean: #0a4f6e;
+    --sky: #1a8fa8;
+    --foam: #e8f7fb;
+    --sand: #f5f0e8;
+    --coral: #e86a45;
+    --gold: #f0b429;
+    --text: #1a2e3b;
+    --muted: #6b8fa0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans TC', sans-serif;
+    background: var(--sand);
+    min-height: 100vh;
+    padding: 0 0 60px;
+    color: var(--text);
+  }
+
+  .hero {
+    background: linear-gradient(135deg, var(--ocean) 0%, var(--sky) 60%, #4ec9e0 100%);
+    padding: 48px 24px 36px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    bottom: -2px; left: 0; right: 0;
+    height: 40px;
+    background: var(--sand);
+    clip-path: ellipse(55% 100% at 50% 100%);
+  }
+
+  .wave-bg {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    opacity: 0.08;
+    background-image: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 20px,
+      white 20px,
+      white 21px
+    );
+  }
+
+  .hero-icon {
+    font-size: 52px;
+    margin-bottom: 12px;
+    display: block;
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,0.2));
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: white;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+    position: relative;
+  }
+
+  .hero-sub {
+    color: rgba(255,255,255,0.75);
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    position: relative;
+  }
+
+  .date-badge {
+    display: inline-block;
+    margin-top: 16px;
+    background: var(--gold);
+    color: var(--ocean);
+    font-weight: 700;
+    font-size: 13px;
+    padding: 6px 18px;
+    border-radius: 20px;
+    position: relative;
+    letter-spacing: 1px;
+  }
+
+  .progress-wrap {
+    max-width: 480px;
+    margin: 28px auto 0;
+    padding: 0 24px;
+  }
+
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+
+  .progress-bar-bg {
+    height: 8px;
+    background: #d0e8f0;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--sky), var(--coral));
+    border-radius: 8px;
+    transition: width 0.4s cubic-bezier(.4,0,.2,1);
+    width: 0%;
+  }
+
+  .container {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 24px 16px 0;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 28px 0 12px 4px;
+  }
+
+  .checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: white;
+    border-radius: 14px;
+    padding: 14px 16px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 8px rgba(10,79,110,0.06);
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .item:hover {
+    border-color: var(--sky);
+    transform: translateX(3px);
+    box-shadow: 0 4px 16px rgba(10,79,110,0.12);
+  }
+
+  .item.checked {
+    background: #f0faf8;
+    border-color: #a8ddd4;
+  }
+
+  .item.checked .item-text {
+    color: var(--muted);
+    text-decoration: line-through;
+    text-decoration-color: #a8ddd4;
+  }
+
+  .checkbox {
+    width: 24px;
+    height: 24px;
+    border-radius: 8px;
+    border: 2px solid #c5dde8;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    background: white;
+  }
+
+  .item.checked .checkbox {
+    background: var(--sky);
+    border-color: var(--sky);
+  }
+
+  .checkmark {
+    opacity: 0;
+    transform: scale(0);
+    transition: all 0.2s cubic-bezier(.4,0,.2,1);
+    color: white;
+    font-size: 13px;
+    font-weight: 900;
+  }
+
+  .item.checked .checkmark {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .item-icon {
+    font-size: 18px;
+    flex-shrink: 0;
+    width: 28px;
+    text-align: center;
+  }
+
+  .item-text {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+    transition: all 0.2s;
+    flex: 1;
+  }
+
+  .item-note {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+    font-weight: 400;
+  }
+
+  .tag {
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .tag-required {
+    background: #fde8e2;
+    color: var(--coral);
+  }
+
+  .tag-foreign {
+    background: #e8f0fd;
+    color: #4a72c4;
+  }
+
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #d0e8f0, transparent);
+    margin: 8px 0;
+  }
+
+  .reset-btn {
+    display: block;
+    margin: 32px auto 0;
+    background: none;
+    border: 2px solid #c5dde8;
+    color: var(--muted);
+    border-radius: 12px;
+    padding: 10px 28px;
+    font-size: 13px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 500;
+  }
+
+  .reset-btn:hover {
+    border-color: var(--coral);
+    color: var(--coral);
+  }
+
+  .warning-box {
+    background: #fff5f2;
+    border: 1.5px solid #f5c4b8;
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-top: 8px;
+    font-size: 13px;
+    color: #b84a2a;
+    line-height: 1.6;
+  }
+
+  .warning-box strong { color: var(--coral); }
+
+  .confetti {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    z-index: 999;
+    display: none;
+  }
+
+  .done-banner {
+    display: none;
+    background: linear-gradient(135deg, var(--ocean), var(--sky));
+    color: white;
+    text-align: center;
+    padding: 18px;
+    border-radius: 16px;
+    margin-top: 24px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    animation: pop 0.4s cubic-bezier(.4,0,.2,1);
+  }
+
+  @keyframes pop {
+    0% { transform: scale(0.8); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wave-bg"></div>
+  <span class="hero-icon">⛴️</span>
+  <h1>郵輪出發確認清單</h1>
+  <div class="hero-sub">Cruise Departure Checklist</div>
+  <div class="date-badge">📅 出發日 6/5</div>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-label">
+    <span>完成進度</span>
+    <span id="progress-text">0 / 12</span>
+  </div>
+  <div class="progress-bar-bg">
+    <div class="progress-bar" id="progress-bar"></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="section-label">🗂 必備清單</div>
+  <div class="checklist">
+
+    <div class="item" onclick="toggle(this)">
+      <div class="checkbox"><span class="checkmark">✓</span></div>
+      <div class="item-icon">🛂</div>
+      <div class="item-text">
+        護照正本
+        <div class="item-note">有效期 6 個月以上，並拍照存手機</div>
+      </div>
+      <span class="tag tag-required">必帶</span>
+    </div>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="checkbox"><span class="checkmark">✓</span></div>
+      <div class="item-icon">📄</div>
+      <div class="item-text">
+        護照影本
+        <div class="item-note">A4 原尺寸列印，勿裁切</div>
+      </div>
+      <span class="tag tag-required">必帶</span>
+    </div>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="checkbox"><span class="checkmark">✓</span></div>
+      <div class="item-icon">🎫</div>
+      <div class="item-text">
+        電子船票（E-ticket）
+        <div class="item-note">每房紙本一份 + 每人存手機電子檔</div>
+      </div>
+      <span class="tag tag-required">必帶</span>
+    </div>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="checkbox"><span class="checkmark">✓</span></div>
+      <div class="item-icon">💳</div>
+      <div class="item-text">
+        信用卡
+        <div class="item-note">用於綁定房卡保證金</div>
+      </div>
+      <span class="tag tag-required">必帶</span>
+    </div>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="checkbox"><span class="checkmark">✓</span></div>
+      <div class="item-icon">🪪</div>
+      <div class="item-text">
+        居留證正本 + A4 影本
+        <div class="item-note">僅外籍同仁需攜帶</div>
+      </div>
+      <span class="tag tag-foreign">外籍</span>
+    </div>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="checkbox"><span class="checkmark">✓</span></div>
+      <div class="item-icon">✏️</div>
+      <div class="item-text">
+        原子筆一枝
+        <div class="item-note">填寫入境卡與海關申報單</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="checkbox"><span class="checkmark">✓</span></div>
+      <div class="item-icon">🔌</div>
+      <div class="item-text">
+        充電線、插頭、轉接頭
+        <div class="item-note">7樓可借用轉接頭，但建議自備</div>
+      </div>
+    </div>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="checkbox"><span class="checkmark">✓</span></div>
+      <div class="item-icon">🪥</div>
+      <div class="item-text">
+        牙刷、牙膏、刮鬍刀、浴帽、拖鞋
+        <div class="item-note">船上不提供以上盥洗用品</div>
+      </div>
+      <span class="tag tag-required">必帶</span>
+    </div>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="checkbox"><span class="checkmark">✓</span></div>
+      <div class="item-icon">🪙</div>
+      <div class="item-text">
+        日幣零錢
+        <div class="item-note">石垣島接駁車單趟 210～250 日幣，不保證刷卡</div>
+      </div>
+    </div>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="checkbox"><span class="checkmark">✓</span></div>
+      <div class="item-icon">🧴</div>
+      <div class="item-text">
+        防曬、常用藥品、保暖衣物
+        <div class="item-note">船上空調較冷，建議帶薄外套</div>
+      </div>
+    </div>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="checkbox"><span class="checkmark">✓</span></div>
+      <div class="item-icon">☂️</div>
+      <div class="item-text">
+        帽子、雨傘、墨鏡
+      </div>
+    </div>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="checkbox"><span class="checkmark">✓</span></div>
+      <div class="item-icon">🧳</div>
+      <div class="item-text">
+        確認行李已移除禁帶物品
+        <div class="item-note">吹風機、延長線、刀具、電子菸、生食、水果等</div>
+      </div>
+      <span class="tag tag-required">重要</span>
+    </div>
+
+  </div>
+
+  <div class="warning-box">
+    ⚠️ <strong>石垣島注意：</strong>務必拍下接駁車時間表，於<strong>關艙時間前 1 小時</strong>回到船邊。<br>
+    💰 下船前每間房須到 <strong>7 樓結帳</strong>，建議付台幣現金最划算。
+  </div>
+
+  <div class="done-banner" id="done-banner">
+    🎉 所有項目已完成！祝旅途愉快！⛴️
+  </div>
+
+  <button class="reset-btn" onclick="resetAll()">🔄 重置清單</button>
+
+</div>
+
+<script>
+  const TOTAL = 12;
+
+  function toggle(el) {
+    el.classList.toggle('checked');
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const checked = document.querySelectorAll('.item.checked').length;
+    const bar = document.getElementById('progress-bar');
+    const text = document.getElementById('progress-text');
+    const banner = document.getElementById('done-banner');
+    bar.style.width = (checked / TOTAL * 100) + '%';
+    text.textContent = checked + ' / ' + TOTAL;
+    if (checked === TOTAL) {
+      banner.style.display = 'block';
+    } else {
+      banner.style.display = 'none';
+    }
+  }
+
+  function resetAll() {
+    document.querySelectorAll('.item.checked').forEach(el => el.classList.remove('checked'));
+    updateProgress();
+  }
+</script>
+</body>
+</html>
