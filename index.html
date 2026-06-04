@@ -249,13 +249,7 @@
     background: #fde8e2;
     color: var(--coral);
   }
-
-  .tag-foreign {
-    background: #e8f0fd;
-    color: #4a72c4;
-  }
-
-  .divider {
+.divider {
     height: 1px;
     background: linear-gradient(90deg, transparent, #d0e8f0, transparent);
     margin: 8px 0;
@@ -335,7 +329,7 @@
 <div class="progress-wrap">
   <div class="progress-label">
     <span>完成進度</span>
-    <span id="progress-text">0 / 12</span>
+    <span id="progress-text">0 / 10</span>
   </div>
   <div class="progress-bar-bg">
     <div class="progress-bar" id="progress-bar"></div>
@@ -386,18 +380,7 @@
       </div>
       <span class="tag tag-required">必帶</span>
     </div>
-
-    <div class="item" onclick="toggle(this)">
-      <div class="checkbox"><span class="checkmark">✓</span></div>
-      <div class="item-icon">🪪</div>
-      <div class="item-text">
-        居留證正本 + A4 影本
-        <div class="item-note">僅外籍同仁需攜帶</div>
-      </div>
-      <span class="tag tag-foreign">外籍</span>
-    </div>
-
-    <div class="item" onclick="toggle(this)">
+<div class="item" onclick="toggle(this)">
       <div class="checkbox"><span class="checkmark">✓</span></div>
       <div class="item-icon">✏️</div>
       <div class="item-text">
@@ -426,17 +409,7 @@
       </div>
       <span class="tag tag-required">必帶</span>
     </div>
-
-    <div class="item" onclick="toggle(this)">
-      <div class="checkbox"><span class="checkmark">✓</span></div>
-      <div class="item-icon">🪙</div>
-      <div class="item-text">
-        日幣零錢
-        <div class="item-note">石垣島接駁車單趟 210～250 日幣，不保證刷卡</div>
-      </div>
-    </div>
-
-    <div class="item" onclick="toggle(this)">
+<div class="item" onclick="toggle(this)">
       <div class="checkbox"><span class="checkmark">✓</span></div>
       <div class="item-icon">🧴</div>
       <div class="item-text">
@@ -466,8 +439,7 @@
   </div>
 
   <div class="warning-box">
-    ⚠️ <strong>石垣島注意：</strong>務必拍下接駁車時間表，於<strong>關艙時間前 1 小時</strong>回到船邊。<br>
-    💰 下船前每間房須到 <strong>7 樓結帳</strong>，建議付台幣現金最划算。
+    💰 <strong>下船結帳提醒：</strong>下船前每間房須到 <strong>7 樓結帳</strong>，建議付台幣現金最划算。
   </div>
 
   <div class="done-banner" id="done-banner">
@@ -479,7 +451,7 @@
 </div>
 
 <script>
-  const TOTAL = 12;
+  const TOTAL = 10;
 
   function toggle(el) {
     el.classList.toggle('checked');
